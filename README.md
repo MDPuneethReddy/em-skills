@@ -42,6 +42,14 @@ reference implementation in `verify.py`/`verify.js` that must recover the
 fixture's known ground truth. CI runs `--run` on every push and pull request
 via [`.github/workflows/validate.yml`](.github/workflows/validate.yml).
 
+## Digital-twin check
+
+CI also runs every TEM, STEM, EELS, EDS and cryo-EM skill on data from the
+[TEM-view](https://github.com/Advanced-EM/TEM-view) digital twin, where the
+ground truth is what the twin simulated, and compares each outcome with
+[`twin/expected.json`](twin/expected.json) (known limitations included, with
+their reasons). See [`twin/README.md`](twin/README.md).
+
 ## Skills
 - [`cryo2d-classify`](skills/cryo2d-classify/SKILL.md) — Reference-free 2D classification of particle micrographs with a motion-correction pre-pass.
 - [`edax-phase-map`](skills/edax-phase-map/SKILL.md) — Phase mapping from dispersive spectra with peak deconvolution and ZAF correction.

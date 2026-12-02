@@ -1,0 +1,17 @@
+{
+  "_about": "Fine-structure fingerprints for edges whose oxidation states share an onset within the matching tolerance. Keys are canonical edge names (ASCII digits, lower case, L2,3 written l23); each entry lists the near-edge peaks as [centre eV, Gaussian sigma eV, relative height]. Approximate literature positions for absolute (zero-loss-calibrated) energies; the same values the TEM-view twin uses. Override or extend per call with the input's reference_fingerprints.",
+  "ti l23": {
+    "family": "Ti L2,3",
+    "state": "Ti4+",
+    "onset_ev": 456.0,
+    "peaks": [[457.9, 0.7, 1.0], [460.2, 0.9, 1.2], [463.1, 0.8, 0.9], [465.5, 1.0, 1.1]],
+    "note": "octahedral Ti4+ (SrTiO3, TiO2): L3 and L2 each split into t2g and eg by about 2.3 eV"
+  },
+  "ti l23 (ti3+)": {
+    "family": "Ti L2,3",
+    "state": "Ti3+",
+    "onset_ev": 455.0,
+    "peaks": [[456.8, 1.1, 1.0], [458.5, 1.3, 1.0], [462.2, 1.2, 0.9], [464.1, 1.4, 0.9]],
+    "note": "Ti3+ (Ti2O3, LaTiO3, reduced SrTiO3): about 1 eV lower, smaller and less resolved crystal-field splitting"
+  }
+}
