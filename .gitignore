@@ -1,3 +1,5 @@
 .DS_Store
 __pycache__/
 node_modules/
+twin.json
+twin-results.json

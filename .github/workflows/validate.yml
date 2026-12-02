@@ -18,3 +18,31 @@ jobs:
           node-version: "20"
       - run: pip install -r requirements-dev.txt
       - run: python3 scripts/validate_skills.py --run
+
+  # Every skill also runs on data from the TEM-view digital twin (twin/README.md), pinned to one TEM-view
+  # commit so the data are reproducible; outcomes must match twin/expected.json.
+  twin:
+    runs-on: ubuntu-latest
+    env:
+      TEMVIEW_REF: 147fd948c534667af3200bf22672e1e44e23bc48
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Advanced-EM/TEM-view
+          ref: ${{ env.TEMVIEW_REF }}
+          path: temview
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install -r twin/requirements.txt
+      - run: node twin/dump.mjs temview twin.json
+      - run: python3 twin/run_twin.py twin.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: twin-results
+          path: twin-results.json
