@@ -1,0 +1,8 @@
+{
+  "tool": "check_gain_orientation",
+  "arguments": {
+    "gain": "fixtures/sample/gain.mrc",
+    "movie": "fixtures/sample/movie.tif",
+    "n_frames": 8
+  }
+}

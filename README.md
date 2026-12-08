@@ -64,6 +64,7 @@ their reasons). See [`twin/README.md`](twin/README.md).
 - [`particle-picker`](skills/particle-picker/SKILL.md) — Template-free particle picking tuned for low signal-to-noise micrographs.
 - [`lattice-dspacing`](skills/lattice-dspacing/SKILL.md) — Bayesian d-spacing measurement and lattice fitting from HRSTEM images.
 - [`tem-view-twin`](skills/tem-view-twin/SKILL.md) — Physics-based TEM digital twin that simulates calibrated images, diffraction, spectra and holograms.
+- [`gain-orientation-check`](skills/gain-orientation-check/SKILL.md) — Finds which rotation/flip of a gain reference matches raw movie frames and whether it multiplies or divides.
 
 ## Skills backed by TEM-view
 
