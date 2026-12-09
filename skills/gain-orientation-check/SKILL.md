@@ -80,9 +80,11 @@ Runtime: `python 3.11`. Dependencies are pinned in `requirements.txt` and the ch
 synthetic 64x64 counting movie (8 frames, 15 e/px/frame, 6 % pixel-sensitivity variation) with its
 multiplicative gain stored as `rot90+flip_y`, plus an unrelated decoy gain. It writes the committed
 `fixtures/sample/input.json` (byte-identical on every run) and, for calling the MCP tool itself, the binary
-`movie.tif` / `gain.mrc` / `decoy_gain.mrc`, which are not committed: run `python3 fixtures/generate.py` to create them. `verify.py` is a small
-reference implementation of the tool's scoring with the same thresholds; it must recover
-`rot90+flip_y`, multiplicative, `high` (z ≈ 34.6), and `no_match` for the decoy (z ≈ 0.9):
+`movie.tif` / `gain.mrc` / `decoy_gain.mrc`, which are not committed: run `python3 fixtures/generate.py` to create them. `verify.py`
+runs the real tool: it writes `input.json` out as a TIFF movie and MRC gains in a temporary folder and calls
+`check_gain_orientation` from the published `cryoem-files-mcp==0.1.0` package through its MCP server object
+(the same file is `examples/gain-orientation/verify.py` in the tool's repository, where CI runs it). It must
+recover `rot90+flip_y`, multiplicative, `high` (z = 34.6, runner-up 1.2), and `no_match` for the decoy (z = 0.9):
 
 ```bash
 cd skills/gain-orientation-check

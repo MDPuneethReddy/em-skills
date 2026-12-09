@@ -1,4 +1,5 @@
-# verify.py needs numpy only; mrcfile/tifffile are used by fixtures/generate.py to write the MCP-tool inputs
+# verify.py runs the published cryoem-files-mcp tool; mrcfile/tifffile also write the fixture's input files
+cryoem-files-mcp==0.1.0
 numpy==2.1.3
 mrcfile==1.5.3
 tifffile==2024.8.30
